@@ -30,7 +30,7 @@ export default function RecommendationMap({ rows, focusRequest }) {
     import('leaflet').then(L => {
       if (cancelled || !container.current) return;
       const seoulRing = seoulBoundary.coordinates[0].map(([lng, lat]) => [lat, lng]);
-      const map = L.map(container.current, { scrollWheelZoom: true, minZoom: 3 }).setView([37.5665, 126.978], 11);
+      const map = L.map(container.current, { scrollWheelZoom: true, minZoom: 3, attributionControl: false }).setView([37.5665, 126.978], 11);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
@@ -125,6 +125,6 @@ export default function RecommendationMap({ rows, focusRequest }) {
     {error && <p role="alert" className="text-body-sm mt-space-2">지도 정보를 불러오지 못했습니다. 목록에서 후보를 확인해 주세요.</p>}
     {focusError && <p role="status" className="text-body-sm mt-space-2">{focusError}</p>}
     {!!missing && <p className="text-body-sm text-on-surface-soft mt-space-2">경계 정보가 없는 상권 {missing}개는 목록에서 확인할 수 있습니다.</p>}
-    <p className="text-label-sm text-on-surface-soft mt-space-2">서울시·상권 경계: 서울 열린데이터광장 (2023년 공개 파일) · 색상은 현재 창업성향의 추천 순위 기준</p>
+    <p className="text-label-sm text-on-surface-soft mt-space-2">서울시·상권 경계: 서울 열린데이터광장 (2023년 공개 파일) · 지도: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap 기여자</a> · 색상은 현재 창업성향의 추천 순위 기준</p>
   </section>;
 }

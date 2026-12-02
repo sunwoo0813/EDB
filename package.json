@@ -11,6 +11,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "leaflet": "^1.9.4",
     "next": "^15.5.0",
     "pg": "^8.23.1",
     "react": "^19.0.0",

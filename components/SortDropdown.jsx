@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 
 const options = [
   ['recommendation', '추천순'],
-  ['sales', '예상 매출 높은 순'],
+  ['sales', '예상 분기 매출 높은 순'],
   ['stable', '점포 수 적은 순'],
   ['traffic', '유동인구 높은 순'],
   ['low_cost', '임대료 낮은 순'],
